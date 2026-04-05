@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>불교 문화유산 속 지물(持物) 탐구</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=Noto+Sans+KR:wght@300;400;500;700&display=swap" rel="stylesheet">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Noto Sans KR', 'sans-serif'],
+                        serif: ['Gowun Batang', 'serif'],
+                    },
+                    colors: {
+                        temple: {
+                            50: '#faf9f6',
+                            100: '#f5f0e6',
+                            200: '#e6dfd1',
+                            300: '#d4c5ab',
+                            400: '#bfa37c',
+                            500: '#b08957',
+                            600: '#a37149',
+                            700: '#87583e',
+                            800: '#6e4735',
+                            900: '#5a3b2d',
+                        },
+                        lotus: {
+                            500: '#d9777f',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            background-color: #faf9f6;
+            color: #5a3b2d;
+        }
+        
+        .fade-in {
+            animation: fadeIn 0.5s ease-in-out forwards;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .chart-container {
+            position: relative;
+            width: 100%;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+            height: 300px;
+            max-height: 400px;
+        }
+        
+        @media (min-width: 768px) {
+            .chart-container {
+                height: 350px;
+            }
+        }
+
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f5f0e6; 
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #d4c5ab; 
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #bfa37c; 
+        }
+
+        .jimul-btn.active {
+            background-color: #5a3b2d;
+            color: #faf9f6;
+            border-color: #5a3b2d;
+        }
+    </style>
+</head>
+<body class="font-sans antialiased leading-relaxed">
+
+    <!-- Navigation -->
+    <nav class="sticky top-0 z-50 bg-temple-50/90 backdrop-blur-md border-b border-temple-200 shadow-sm">
+        <div class="max-w-6xl mx-auto px-4 py-4 flex justify-between items-center">
+            <div class="font-serif font-bold text-xl text-temple-900 tracking-wide">
+                <span class="text-lotus-500 mr-1">❁</span> 불교 미술의 언어, 지물
+            </div>
+            <div class="hidden md:flex space-x-6 text-sm font-medium text-temple-700">
+                <a href="#intro" class="hover:text-lotus-500 transition-colors">지물이란?</a>
+                <a href="#explorer" class="hover:text-lotus-500 transition-colors">지물 탐구기</a>
+                <a href="#data" class="hover:text-lotus-500 transition-colors">통계로 보는 지물</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <header class="max-w-4xl mx-auto px-4 pt-24 pb-16 text-center">
+        <p class="text-temple-600 font-medium tracking-widest mb-4">BUDDHIST CULTURAL HERITAGE</p>
+        <h1 class="font-serif text-4xl md:text-5xl font-bold text-temple-900 leading-tight mb-6">
+            손에 쥔 깨달음의 상징,<br/>
+            <span class="text-lotus-500">지물(持物)</span>을 읽다
+        </h1>
+        <p class="text-lg text-temple-700 max-w-2xl mx-auto">
+            불상이나 보살상을 마주할 때, 그들이 손에 쥐고 있는 물건을 유심히 보신 적이 있나요? 
+            '지물'은 단순한 장식이 아닌, 불보살의 정체성과 중생을 향한 구원의 약속이 담긴 위대한 무언의 언어입니다.
+        </p>
+    </header>
+
+    <!-- Intro Section -->
+    <section id="intro" class="bg-white py-16 border-y border-temple-100">
+        <div class="max-w-6xl mx-auto px-4">
+            <div class="mb-12 text-center">
+                <h2 class="font-serif text-3xl font-bold text-temple-900 mb-4">지물(持物)의 정의와 의미</h2>
+                <div class="w-16 h-1 bg-lotus-500 mx-auto rounded"></div>
+            </div>
+
+            <div class="grid md:grid-cols-2 gap-12 items-center">
+                <div class="space-y-6 text-temple-800 bg-temple-50 p-8 rounded-2xl shadow-inner border border-temple-100">
+                    <div>
+                        <h3 class="font-bold text-xl mb-2 flex items-center text-temple-900"><span class="text-2xl mr-2">📖</span> 정의 (Definition)</h3>
+                        <p class="leading-relaxed text-justify">
+                            지물(持物)은 한자 그대로 '손에 가지고 있는 물건'을 뜻합니다. 불교 미술에서 부처님, 보살님, 천왕, 명왕 등이 그들의 권능, 자비, 지혜, 그리고 깨달음의 성격을 시각적으로 나타내기 위해 들고 있는 상징적인 물건들을 통칭합니다.
+                        </p>
+                    </div>
+                    <div class="pt-4 border-t border-temple-200">
+                        <h3 class="font-bold text-xl mb-2 flex items-center text-temple-900"><span class="text-2xl mr-2">✨</span> 의미 (Meaning)</h3>
+                        <ul class="list-disc list-inside space-y-2 text-justify">
+                            <li><strong>정체성의 표식:</strong> 수많은 불보살을 구분하는 가장 명확한 기준이 됩니다.</li>
+                            <li><strong>서원(誓願)의 상징:</strong> 중생을 구제하겠다는 구체적인 약속과 능력을 보여줍니다. (예: 병을 고치는 약합)</li>
+                            <li><strong>교리의 시각화:</strong> 추상적인 불교 교리(자비, 지혜 등)를 형태가 있는 사물로 구체화하여 일반 대중이 쉽게 이해하도록 돕습니다.</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="relative flex justify-center items-center p-8">
+                    <div class="relative w-64 h-64 rounded-full border-4 border-dashed border-temple-300 flex items-center justify-center" style="animation: spin 30s linear infinite;">
+                        <div class="absolute -top-6 bg-white px-3 py-1 rounded-full border border-temple-200 font-bold text-temple-800 shadow-sm">자비</div>
+                        <div class="absolute -bottom-6 bg-white px-3 py-1 rounded-full border border-temple-200 font-bold text-temple-800 shadow-sm">지혜</div>
+                        <div class="absolute -left-8 bg-white px-3 py-1 rounded-full border border-temple-200 font-bold text-temple-800 shadow-sm">치유</div>
+                        <div class="absolute -right-8 bg-white px-3 py-1 rounded-full border border-temple-200 font-bold text-temple-800 shadow-sm">수호</div>
+                    </div>
+                    <div class="absolute text-5xl bg-white p-4 rounded-full shadow-lg z-10 text-lotus-500 border border-temple-100">
+                        卍
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Interactive Explorer Section -->
+    <section id="explorer" class="py-20 max-w-6xl mx-auto px-4">
+        <div class="mb-12">
+            <h2 class="font-serif text-3xl font-bold text-temple-900 mb-4 text-center">주요 지물 및 문화유산 예시</h2>
+            <p class="text-center text-temple-600 mb-8">아래의 지물 아이콘을 클릭하여 각각의 의미와 실제 우리나라 문화유산에 적용된 사례를 확인해보세요.</p>
+            <div class="w-16 h-1 bg-temple-400 mx-auto rounded"></div>
+        </div>
+
+        <div class="flex flex-col lg:flex-row gap-8">
+            <!-- Left: Selection Panel -->
+            <div class="lg:w-1/3 flex flex-row lg:flex-col gap-3 overflow-x-auto lg:overflow-visible pb-4 lg:pb-0" id="jimul-buttons">
+            </div>
+
+            <!-- Right: Detail Panel -->
+            <div class="lg:w-2/3 bg-white rounded-2xl shadow-xl border border-temple-100 overflow-hidden relative min-h-[400px]">
+                <div class="absolute top-0 left-0 w-full h-2 bg-gradient-to-r from-temple-300 via-temple-500 to-lotus-500"></div>
+                <div id="detail-content" class="p-8 md:p-12 h-full flex flex-col justify-center transition-opacity duration-300">
+                    <div class="text-center text-temple-400 my-auto">
+                        <div class="text-6xl mb-4 opacity-50">👆</div>
+                        <h3 class="font-serif text-2xl">좌측의 지물을 선택해주세요</h3>
+                        <p class="mt-2">해당 지물에 얽힌 이야기와 문화재 예시가 표시됩니다.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Data Visualization Section -->
+    <section id="data" class="bg-temple-800 text-temple-50 py-20 mt-12 border-t-[8px] border-temple-600">
+        <div class="max-w-6xl mx-auto px-4">
+            <div class="mb-12 md:text-center">
+                <h2 class="font-serif text-3xl font-bold text-white mb-4">문화유산 속 지물 분포</h2>
+                <p class="text-temple-200 max-w-2xl mx-auto">
+                    국내 주요 불교 조각(국보/보물급 기준)에서 나타나는 지물의 대략적인 빈도를 시각화한 데이터입니다. 
+                    관음보살의 연꽃과 정병, 지장보살의 보주가 가장 큰 비중을 차지합니다.
+                </p>
+            </div>
+
+            <div class="bg-white rounded-2xl p-6 md:p-8 shadow-2xl text-temple-900 max-w-3xl mx-auto">
+                <div class="chart-container">
+                    <canvas id="jimulChart"></canvas>
+                </div>
+                <p class="text-center text-xs text-temple-400 mt-6">* 본 차트는 이해를 돕기 위해 주요 조각상 표본을 바탕으로 재구성한 추정 데이터입니다.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-temple-900 text-temple-300 py-10 text-center text-sm border-t border-temple-700">
+        <div class="max-w-4xl mx-auto px-4 flex flex-col items-center">
+            <div class="text-2xl mb-4 text-lotus-500">❁</div>
+            <p class="mb-2 font-serif text-lg text-temple-100">"형상은 비록 다르나, 가리키는 달은 하나니라."</p>
+            <p>문화유산에 깃든 옛 사람들의 염원과 예술혼을 기억합니다.</p>
+            <p class="mt-6 opacity-60">© 2026 Buddhist Cultural Heritage Report Dashboard</p>
+        </div>
+    </footer>
+
+    <!-- JavaScript Logic -->
+    <script>
+        const jimulData = [
+            {
+                id: 'lotus',
+                name: '연꽃 (蓮華)',
+                icon: '🌸',
+                deity: '관음보살 (Avalokitesvara)',
+                meaning: '진흙 속에서도 맑은 꽃을 피우는 연꽃은 <strong>번뇌에 물들지 않는 청정함</strong>과 중생을 구제하려는 <strong>순수한 자비심</strong>을 상징합니다. 피지 않은 봉오리, 반쯤 핀 꽃, 활짝 핀 꽃 등 모양에 따라 깨달음의 단계를 나타내기도 합니다.',
+                heritage: '국보 금동관음보살입상 (서울 간송미술관)',
+                heritageDesc: '정병(淨甁)과 함께 연꽃을 살짝 쥐고 있는 우아한 자태의 관음보살상으로, 백제 미술의 정수를 보여줍니다.',
+                color: 'text-pink-600',
+                bgColor: 'bg-pink-50'
+            },
+            {
+                id: 'medicine',
+                name: '약합 (藥盒)',
+                icon: '🏺',
+                deity: '약사여래 (Bhaisajyaguru)',
+                meaning: '안에 만병통치약이 들어있는 그릇으로, 중생의 <strong>신체적인 질병과 마음의 번뇌(무지)를 모두 치유</strong>해주겠다는 약사여래의 대자대비한 서원을 상징합니다.',
+                heritage: '국보 경주 백률사 금동약사여래입상',
+                heritageDesc: '통일신라 시대의 대표적인 금동불로, 현재 두 손이 유실되었으나 원래는 왼손에 약합을 들고 있었을 것으로 추정되는 전형적인 약사여래의 모습을 띱니다.',
+                color: 'text-emerald-600',
+                bgColor: 'bg-emerald-50'
+            },
+            {
+                id: 'jewel',
+                name: '보주 (寶珠)',
+                icon: '🔮',
+                deity: '지장보살 (Ksitigarbha), 관음보살',
+                meaning: '모든 소원을 들어준다는 여의주(如意珠)입니다. 어두운 지옥을 밝혀 중생을 구제하는 <strong>무한한 공덕과 소원 성취</strong>, 그리고 깨달음의 빛을 상징합니다.',
+                heritage: '보물 고창 선운사 금동지장보살좌상',
+                heritageDesc: '머리에 두건을 쓰고 오른손에는 육환장(지팡이)을, 왼손에는 영롱한 보주를 받쳐 들고 있어 지장보살의 도상적 특징을 완벽히 보여줍니다.',
+                color: 'text-purple-600',
+                bgColor: 'bg-purple-50'
+            },
+            {
+                id: 'vajra',
+                name: '금강저 (金剛杵)',
+                icon: '⚡',
+                deity: '금강역사(인왕상), 밀교계 존상',
+                meaning: '원래 고대 인도의 무기였으나, 불교에 수용되어 <strong>번뇌를 깨뜨리는 파괴될 수 없는 굳건한 지혜(금강)</strong>를 상징합니다. 불법을 수호하는 신장상들이 주로 듭니다.',
+                heritage: '국보 경주 석굴암 금강역사상',
+                heritageDesc: '석굴암 입구를 지키는 두 역동적인 조각상 중 하나로, 부리부리한 눈과 튀어나온 근육을 자랑하며 손에 금강저를 꽉 쥐고 불법을 호위하고 있습니다.',
+                color: 'text-amber-600',
+                bgColor: 'bg-amber-50'
+            },
+            {
+                id: 'sword',
+                name: '보검 (寶劍)',
+                icon: '🗡️',
+                deity: '문수보살 (Manjusri), 부동명왕',
+                meaning: '날카로운 칼날은 <strong>무지와 어리석음, 헛된 집착을 단호하게 끊어내는 날카로운 지혜</strong>를 의미합니다. 지혜의 화신인 문수보살의 대표적 지물입니다.',
+                heritage: '국보 평창 상원사 목조문수동자좌상',
+                heritageDesc: '조선 세조 때 조성된 동자 모습의 문수보살상입니다. 내부에 봉안된 복장유물에서 보검 등 다양한 상징물이 함께 발견되었습니다.',
+                color: 'text-slate-600',
+                bgColor: 'bg-slate-50'
+            },
+            {
+                id: 'pagoda',
+                name: '보탑 (寶塔)',
+                icon: '🏯',
+                deity: '다문천왕 (Vaisravana)',
+                meaning: '부처님의 사리를 모신 탑으로, <strong>부처님 그 자체 또는 불법(佛法)</strong>을 상징합니다. 사천왕 중 북방을 수호하는 다문천왕이 불법을 수호한다는 의미로 손에 받쳐 듭니다.',
+                heritage: '보물 경주 불국사 사천왕상 (다문천왕)',
+                heritageDesc: '불국사 천왕문에 안치된 거대한 목조 사천왕상 중 비파 대신 보탑을 들고 있는 북방 다문천왕의 웅장한 모습을 볼 수 있습니다.',
+                color: 'text-stone-600',
+                bgColor: 'bg-stone-50'
+            }
+        ];
+
+        document.addEventListener('DOMContentLoaded', () => {
+            renderJimulButtons();
+            initChart();
+        });
+
+        function renderJimulButtons() {
+            const container = document.getElementById('jimul-buttons');
+            
+            jimulData.forEach((item, index) => {
+                const btn = document.createElement('button');
+                btn.className = `jimul-btn whitespace-nowrap lg:whitespace-normal text-left px-5 py-4 rounded-xl border border-temple-200 hover:border-temple-400 hover:bg-white transition-all duration-200 flex items-center bg-temple-50 font-medium text-temple-800 shadow-sm`;
+                btn.onclick = () => updateDetail(index, btn);
+                btn.innerHTML = `
+                    <span class="text-2xl mr-3 ${item.color}">${item.icon}</span>
+                    <span class="font-serif text-lg">${item.name}</span>
+                `;
+                container.appendChild(btn);
+
+                if(index === 0 && window.innerWidth > 1024) {
+                    setTimeout(() => updateDetail(0, btn), 100);
+                }
+            });
+        }
+
+        function updateDetail(index, clickedBtn) {
+            const item = jimulData[index];
+            const contentDiv = document.getElementById('detail-content');
+            
+            document.querySelectorAll('.jimul-btn').forEach(b => b.classList.remove('active', 'shadow-md', 'transform', 'translate-x-2'));
+            if(clickedBtn) {
+                clickedBtn.classList.add('active', 'shadow-md');
+                if(window.innerWidth >= 1024) clickedBtn.classList.add('transform', 'translate-x-2');
+            }
+
+            contentDiv.style.opacity = 0;
+            
+            setTimeout(() => {
+                contentDiv.innerHTML = `
+                    <div class="flex items-start justify-between mb-6 border-b border-temple-200 pb-6 fade-in">
+                        <div>
+                            <div class="text-sm font-bold tracking-wider text-temple-500 mb-1">관련 존상 : ${item.deity}</div>
+                            <h3 class="font-serif text-3xl font-bold text-temple-900">${item.name}</h3>
+                        </div>
+                        <div class="text-5xl ${item.color} ${item.bgColor} p-3 rounded-full border border-temple-100 shadow-inner">
+                            ${item.icon}
+                        </div>
+                    </div>
+                    
+                    <div class="space-y-6 fade-in" style="animation-delay: 0.1s;">
+                        <div class="bg-temple-50 p-6 rounded-xl border border-temple-100">
+                            <h4 class="font-bold text-temple-900 mb-2 flex items-center"><span class="text-lg mr-2">💭</span> 지물의 의미</h4>
+                            <p class="text-temple-800 leading-relaxed text-justify">${item.meaning}</p>
+                        </div>
+                        
+                        <div class="bg-white p-6 rounded-xl border border-temple-200 shadow-sm">
+                            <h4 class="font-bold text-temple-900 mb-2 flex items-center"><span class="text-lg mr-2">🏛️</span> 문화유산 예시</h4>
+                            <p class="font-serif font-bold text-lg text-lotus-500 mb-2">${item.heritage}</p>
+                            <p class="text-temple-700 text-sm leading-relaxed text-justify bg-gray-50 p-3 rounded-lg">${item.heritageDesc}</p>
+                        </div>
+                    </div>
+                `;
+                contentDiv.style.opacity = 1;
+            }, 300);
+        }
+
+        function initChart() {
+            const ctx = document.getElementById('jimulChart').getContext('2d');
+            
+            const data = {
+                labels: ['연꽃 (관음 등)', '보주 (지장 등)', '정병 (관음 등)', '약합 (약사여래)', '무기류 (금강저,검)', '기타 (탑, 경전 등)'],
+                datasets: [{
+                    label: '조각상 지물 출현 빈도(%)',
+                    data: [30, 20, 15, 12, 13, 10],
+                    backgroundColor: [
+                        '#d9777f',
+                        '#9333ea',
+                        '#3b82f6',
+                        '#10b981',
+                        '#f59e0b',
+                        '#a8a29e'
+                    ],
+                    borderWidth: 2,
+                    borderColor: '#ffffff',
+                    hoverOffset: 4
+                }]
+            };
+
+            const config = {
+                type: 'doughnut',
+                data: data,
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: {
+                            position: 'right',
+                            labels: {
+                                font: {
+                                    family: "'Noto Sans KR', sans-serif",
+                                    size: 13
+                                },
+                                color: '#5a3b2d'
+                            }
+                        },
+                        tooltip: {
+                            backgroundColor: 'rgba(90, 59, 45, 0.9)',
+                            titleFont: { family: "'Gowun Batang', serif", size: 14 },
+                            bodyFont: { family: "'Noto Sans KR', sans-serif", size: 13 },
+                            padding: 12,
+                            cornerRadius: 8,
+                            callbacks: {
+                                label: function(context) {
+                                    let label = context.label || '';
+                                    if (label) {
+                                        label += ': ';
+                                    }
+                                    if (context.parsed !== null) {
+                                        label += context.parsed + '% 추정';
+                                    }
+                                    return label;
+                                }
+                            }
+                        }
+                    },
+                    cutout: '65%',
+                    animation: {
+                        animateScale: true,
+                        animateRotate: true
+                    }
+                }
+            };
+
+            if (window.innerWidth < 768) {
+                config.options.plugins.legend.position = 'bottom';
+            }
+
+            new Chart(ctx, config);
+        }
+    </script>
+</body>
+</html>
